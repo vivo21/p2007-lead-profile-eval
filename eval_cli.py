@@ -185,8 +185,8 @@ def field_f1(cases: list[dict], predictions: list[dict]) -> dict:
 
 def distribution_report(cases: list[dict]) -> tuple[dict, str]:
     source_counts = Counter(case.get("source_type") for case in cases)
-    # null 桶只是「该条行业归属冲突、按规则不选值」，不是行业字典的第 13 类；
-    # 用显式标签把它和字典取值分开，避免把 12 类字典读成 13 类。
+    # null 桶表示该条行业归属冲突、按规则不选值，不属于字典取值；
+    # 用显式标签把它和 12 个编码分开，避免读者把 null 当成一个新类别。
     industry_counts = Counter(
         case["expected_output"].get("industry") or "null（行业归属冲突，非字典取值）" for case in cases
     )
