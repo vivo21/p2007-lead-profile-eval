@@ -1,0 +1,4 @@
+# Delivery artifacts are verified by byte-exact SHA-256 (see manifest.json).
+# Any end-of-line normalisation would change those digests, so text conversion
+# is disabled for every path and files are stored exactly as shipped.
+* -text

@@ -1,0 +1,106 @@
+{
+  "package": "p2007-lead-profile-eval",
+  "file_count": 20,
+  "files": [
+    {
+      "path": "bin/eval-lint.py",
+      "sha256": "sha256:fd7dcc9acfafda9289843caaf8360a894e18fa73453eca1c9a60f273cfe0fd59",
+      "bytes": 238
+    },
+    {
+      "path": "bin/eval-pii-scan.py",
+      "sha256": "sha256:8d6d57f9a29cccdb1e1a289ae9b643754ca445a0c44a621ec3eb414d83af2b71",
+      "bytes": 216
+    },
+    {
+      "path": "bin/eval-run.py",
+      "sha256": "sha256:16d3afe978b9f350b74e58480debbb4c5973cd41d0b70ae643abd6ba8502ff43",
+      "bytes": 1208
+    },
+    {
+      "path": "cases.jsonl",
+      "sha256": "sha256:76df76f9d6a5c16a693d4c6185ca771c11cf1cc88b88596e1807f9a2714e6294",
+      "bytes": 52197
+    },
+    {
+      "path": "eval_cli.py",
+      "sha256": "sha256:8c3f051abdb1a5eb80935e434d3893793416182d8ff688a14a07f50f868ef36f",
+      "bytes": 16939
+    },
+    {
+      "path": "generate_cases.py",
+      "sha256": "sha256:e0806995f4abe6165a4a26ac55245b1e0c521d32b18d0f33163adbd2de165ecf",
+      "bytes": 27642
+    },
+    {
+      "path": "industry_dict.json",
+      "sha256": "sha256:58e8babcb9790b65c0ac55909f2a58da182a96e3d23f02a027f70ae1fc2815f4",
+      "bytes": 485
+    },
+    {
+      "path": "needs_enum.json",
+      "sha256": "sha256:1125c96abcdd92b591bbae579cdf5e657f5740817475007f3411ca8dae2b0d87",
+      "bytes": 126
+    },
+    {
+      "path": "needs_enum.md",
+      "sha256": "sha256:76de092a49bd1c21735fb2e40cb8e392cc168d54b274410273e3cffd7f19f5c3",
+      "bytes": 1094
+    },
+    {
+      "path": "package_manifest.py",
+      "sha256": "sha256:bd24fa7c79cdf4233ffe82339829a4174207505a8244ed94bd37636ea38c2206",
+      "bytes": 1073
+    },
+    {
+      "path": "prompt.md",
+      "sha256": "sha256:79b96cfef875b4407ef15fcf4fcbc7750c8b697fa046a497a9c95fd133b57e8d",
+      "bytes": 820
+    },
+    {
+      "path": "README.md",
+      "sha256": "sha256:1ba0c1495ee3228f33f15ca5641e88ba38958d143d8d8959219e4af11172e8b0",
+      "bytes": 3168
+    },
+    {
+      "path": "reports/distribution.json",
+      "sha256": "sha256:9575472da76d5e130913fc25cabb0b17edcb0a934504d71f1e017e55677a7542",
+      "bytes": 928
+    },
+    {
+      "path": "reports/distribution.md",
+      "sha256": "sha256:8867da423322f730917b7d78cb914f6c22d2bb7babeba1469e405c1ae48027a1",
+      "bytes": 1089
+    },
+    {
+      "path": "reports/echo_mock_report.json",
+      "sha256": "sha256:ebbd37305bb9d2fa6f8c4068825701ad38dfc5b67d2141f7b826c33f9bdbd587",
+      "bytes": 1691
+    },
+    {
+      "path": "reports/echo_mock_report.md",
+      "sha256": "sha256:45e5b39099b3824b03b4e5fb1f3f14531d21df40c63334769b9b7f17feaf5955",
+      "bytes": 678
+    },
+    {
+      "path": "reports/lint.json",
+      "sha256": "sha256:c643bef37d628c5be61f6768d0f4d2cc5bbc320ce6b35080e0d3369789f23a62",
+      "bytes": 229
+    },
+    {
+      "path": "reports/pii-scan.json",
+      "sha256": "sha256:e9e92b0cb20d08d964c5f1f4fc50025ed295a1d9228f6263c3b687d152c172d0",
+      "bytes": 93
+    },
+    {
+      "path": "suite.yaml",
+      "sha256": "sha256:5d6520e9d7058362f0bbf360602e626277420c12989b80f7948c2c5ae858f50d",
+      "bytes": 1670
+    },
+    {
+      "path": "tests/test_evalkit.py",
+      "sha256": "sha256:d225353a1a9af7e9313548e6c89e1fe2af2b4d9d6e2f2b50a6f1d8326aed5a5f",
+      "bytes": 3874
+    }
+  ]
+}

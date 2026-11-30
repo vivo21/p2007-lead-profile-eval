@@ -1,0 +1,68 @@
+{
+  "suite_id": "biz_ai.lead_profile",
+  "version": "1.0.0",
+  "locale": "zh-CN",
+  "case_file": "cases.jsonl",
+  "case_count": 40,
+  "source_type_distribution": {
+    "website_form": 12,
+    "business_conversation": 16,
+    "card_note": 6,
+    "contradictory_material": 6
+  },
+  "fictional_data_only": true,
+  "output_fields": [
+    "company_name",
+    "industry",
+    "stage",
+    "team_size_range",
+    "needs",
+    "budget_text",
+    "decision_role",
+    "timeline",
+    "missing_info"
+  ],
+  "industry_dictionary_file": "industry_dict.json",
+  "needs_enum_file": "needs_enum.json",
+  "stage_values": [
+    "未融资",
+    "种子",
+    "天使",
+    "A 轮",
+    "B 轮及以后",
+    null
+  ],
+  "team_size_range_values": [
+    "1-5人",
+    "6-20人",
+    "21-50人",
+    "51-100人",
+    "101-500人",
+    "500人以上",
+    null
+  ],
+  "scoring": {
+    "exact_fields": [
+      "company_name",
+      "industry",
+      "stage",
+      "team_size_range",
+      "budget_text",
+      "decision_role",
+      "timeline"
+    ],
+    "set_fields": [
+      "needs",
+      "missing_info"
+    ],
+    "needs_rule": "按集合精确比较",
+    "budget_rule": "只允许逐字引用输入原文；缺失或冲突时为null，不换算、不估算",
+    "contradiction_rule": "六条矛盾材料的expected_points必须明确要求在missing_info指出冲突；争议字段保持null，未冲突字段照常提取"
+  },
+  "commands": {
+    "lint": "eval-lint suite.yaml cases.jsonl",
+    "pii_scan": "eval-pii-scan cases.jsonl",
+    "echo_smoke": "eval-run suite.yaml cases.jsonl --adapter echo-mock"
+  }
+}
+

@@ -1,0 +1,12 @@
+{
+  "command": "eval-lint",
+  "passed": true,
+  "case_count": 40,
+  "distribution": {
+    "website_form": 12,
+    "business_conversation": 16,
+    "card_note": 6,
+    "contradictory_material": 6
+  },
+  "errors": []
+}

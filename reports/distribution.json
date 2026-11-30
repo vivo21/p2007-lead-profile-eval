@@ -1,0 +1,41 @@
+{
+  "case_count": 40,
+  "source_type_counts": {
+    "website_form": 12,
+    "business_conversation": 16,
+    "card_note": 6,
+    "contradictory_material": 6
+  },
+  "industry_counts": {
+    "software_ai": 5,
+    "advanced_manufacturing": 5,
+    "education": 5,
+    "biomed": 4,
+    "enterprise_services": 2,
+    "consumer_retail": 3,
+    "media_content": 3,
+    "logistics": 3,
+    "financial_services": 2,
+    "clean_energy": 3,
+    "professional_services": 2,
+    "health_services": 2,
+    "未判定（矛盾材料）": 1
+  },
+  "needs_counts": {
+    "工位": 10,
+    "融资对接": 5,
+    "政策申报": 13,
+    "独立办公室": 9,
+    "人才招聘": 15,
+    "市场推广": 15,
+    "注册托管": 6
+  },
+  "conflict_fields": {
+    "团队人数": 1,
+    "融资阶段": 1,
+    "预算金额": 1,
+    "行业归属": 1,
+    "人才招聘需求": 1,
+    "启动时间": 1
+  }
+}
