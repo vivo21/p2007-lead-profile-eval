@@ -29,6 +29,7 @@
 | professional_services | 2 |
 | software_ai | 5 |
 | null（行业归属冲突，非字典取值） | 1 |
+| **合计** | **40** |
 
 ## 需求标签（多标签计数）
 

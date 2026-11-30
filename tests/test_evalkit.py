@@ -149,5 +149,24 @@ class LeadProfileEvalTests(unittest.TestCase):
         self.assertEqual(json.loads((ROOT / "suite.yaml").read_text(encoding="utf-8")), self.suite)
 
 
+    def test_distribution_totals_match_case_count(self):
+        # 行业表必须自带合计行：12 个编码 + null 行相加要回到 40，否则会被读成「少了 1 条」。
+        data, markdown = eval_cli.distribution_report(self.cases)
+        self.assertEqual(sum(data["industry_counts"].values()), len(self.cases))
+        self.assertIn("| **合计** | **%d** |" % len(self.cases), markdown)
+        self.assertEqual(sum(data["needs_counts"].values()), 73)
+
+    def test_pii_scan_catches_contact_label_variants(self):
+        base = dict(self.cases[0])
+        for label in ["联系人", "联络人", "对接人", "经办人"]:
+            with self.subTest(label=label):
+                case = dict(base)
+                case["input_text"] = base["input_text"] + f" {label}：李四"
+                self.assertTrue(eval_cli.scan_pii([case]), msg="label not scanned: " + label)
+        case = dict(base)
+        case["input_text"] = base["input_text"] + " 对接人：王五（虚构）"
+        self.assertEqual(eval_cli.scan_pii([case]), [], msg="flagged a fictional-marked name")
+
+
 if __name__ == "__main__":
     unittest.main()

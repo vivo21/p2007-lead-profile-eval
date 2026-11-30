@@ -11,8 +11,10 @@
 - `bin/`：Windows 命令包装器。
 - `tests/`：分布、字段约束、矛盾标注、PII 规则和 echo mock 的自动检查。
 - `reports/`：运行时生成的 lint、PII 和 echo smoke 报告。
-- `reports/distribution.md`、`reports/distribution.json`：可重复生成的来源类型、行业、需求和矛盾字段分布表。
+- `reports/distribution.md`、`reports/distribution.json`：可重复生成的来源类型、行业、需求和矛盾字段分布表；行业表带合计行（12 个编码 39 条 + null 1 条 = 40，与样例数一致）。
 - `manifest.json`：打包前逐文件 SHA-256 与字节数清单。
+
+仓库为 public：本单材料全部是虚构内容，不含真实企业信息、真实联系方式或个人隐私；任务【交付方式】写的是「GitHub 仓库或 PR 链接（私有仓库请邀请审核）」，公开仓库同样在允许范围内。
 
 所有公司、人物、金额和事件均为合成内容；资料中没有客户真实名称或真实联络信息。任务提供的可选外部公司数据服务不需要用于本套件，也未被调用。
 

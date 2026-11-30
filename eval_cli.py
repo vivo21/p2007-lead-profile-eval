@@ -21,7 +21,9 @@ PHONE_RE = re.compile(
     r")(?!\d)"
 )
 EMAIL_RE = re.compile(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b")
-CONTACT_RE = re.compile(r"联系人\s*[:：]?\s*([^，；。\n]+)")
+# 带标签的联系人字段。标签集刻意只收「人物称呼」类，不把「负责人」算进来：
+# 材料里「负责人）：我们做…」「负责人还没定」这类是叙述句，收进来只会制造误报。
+CONTACT_RE = re.compile(r"(?:联系人|联络人|对接人|经办人)\s*[:：]?\s*([^，；。\n]+)")
 
 
 def load_suite(path: Path) -> dict:
@@ -208,6 +210,8 @@ def distribution_report(cases: list[dict]) -> tuple[dict, str]:
     lines += ["| **合计** | **%d** |" % len(cases), "", "## 标注行业", "", "| 行业编码 | 条数 |", "|---|---:|"]
     for key, count in sorted(industry_counts.items(), key=lambda kv: (kv[0].startswith("null"), kv[0])):
         lines.append(f"| {key} | {count} |")
+    # 行业表必须自己加得回 40：12 个编码 + null 行。缺合计行会被读成「分布只有 39 条」。
+    lines.append("| **合计** | **%d** |" % len(cases))
     lines += ["", "## 需求标签（多标签计数）", "", "| 需求 | 条数 |", "|---|---:|"]
     for key, count in sorted(needs_counts.items()):
         lines.append(f"| {key} | {count} |")
