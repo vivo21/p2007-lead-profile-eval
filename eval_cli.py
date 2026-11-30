@@ -14,7 +14,12 @@ OUTPUT_FIELDS = {
     "budget_text", "decision_role", "timeline", "missing_info",
 }
 SOURCE_TYPES = {"website_form", "business_conversation", "card_note", "contradictory_material"}
-PHONE_RE = re.compile(r"(?<!\d)(?:(?:\+?86[ -]?)?1[3-9]\d{9}|0\d{2,3}[ -]?\d{7,8})(?!\d)")
+PHONE_RE = re.compile(
+    r"(?<!\d)(?:"
+    r"(?:\+?86[ -]?)?1[3-9]\d(?:[ -]?\d){8}"   # 手机号，允许 138-0013-8000 / 138 0013 8000
+    r"|0\d{2,3}[ -]?\d{7,8}"                    # 固话，区号 3-4 位
+    r")(?!\d)"
+)
 EMAIL_RE = re.compile(r"(?i)\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b")
 CONTACT_RE = re.compile(r"联系人\s*[:：]?\s*([^，；。\n]+)")
 

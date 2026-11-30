@@ -53,6 +53,56 @@ class LeadProfileEvalTests(unittest.TestCase):
         mutated["input_text"] += " 联系电话：13800000000"
         self.assertTrue(any("phone-like" in err for err in eval_cli.scan_pii([mutated])))
 
+    def test_pii_scan_catches_varied_contact_formats(self):
+        # 每个写法都必须被检出。缺一种就是假阴性，findings=0 就不再可信。
+        phones = [
+            "13800138000",       # 无分隔符
+            "138-0013-8000",     # 短横分三段
+            "138 0013 8000",     # 空格分三段
+            "1380013 8000",      # 混用
+            "+8613800138000",    # 带国家码
+            "+86 138 0013 8000",
+            "8613800138000",
+            "13912345678",       # 其他号段
+            "19912345678",       # 19 号段
+            "010-12345678",      # 固话带横线
+            "0755 12345678",     # 固话带空格
+        ]
+        emails = [
+            "fake@example.com",
+            "abc_def123@example.com",   # local part 含下划线与数字
+            "a1_b2@sub.example.co",
+            "123@456.cn",
+            "user.name+tag@example.org",
+            "UPPER_CASE_9@Example.COM",
+        ]
+        base = dict(self.cases[0])
+        for text in phones:
+            with self.subTest(phone=text):
+                case = dict(base)
+                case["input_text"] = base["input_text"] + " 联系电话：" + text
+                self.assertTrue(
+                    any("phone-like" in err for err in eval_cli.scan_pii([case])),
+                    msg="phone format not detected: " + text,
+                )
+        for text in emails:
+            with self.subTest(email=text):
+                case = dict(base)
+                case["input_text"] = base["input_text"] + " 邮箱：" + text
+                self.assertTrue(
+                    any("email-like" in err for err in eval_cli.scan_pii([case])),
+                    msg="email format not detected: " + text,
+                )
+
+    def test_pii_scan_ignores_ordinary_numbers(self):
+        # 反向：普通数字不能被当联系信息，否则扫描器只会误报、同样不可信。
+        base = dict(self.cases[0])
+        for text in ["团队约 42 人", "预算 120000 元", "面积 300 平米", "成立于 2019 年", "第 3 轮融资"]:
+            with self.subTest(text=text):
+                case = dict(base)
+                case["input_text"] = base["input_text"] + " " + text
+                self.assertEqual(eval_cli.scan_pii([case]), [], msg="false positive on: " + text)
+
     def test_echo_mock_writes_field_level_f1_report(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             report = eval_cli.run_echo(ROOT / "suite.yaml", ROOT / "cases.jsonl", Path(temp_dir))

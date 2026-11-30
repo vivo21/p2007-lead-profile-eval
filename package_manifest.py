@@ -7,8 +7,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = ROOT / "manifest.json"
-EXCLUDED_PARTS = {"__pycache__"}
-EXCLUDED_NAMES = {"manifest.json"}
+# .git 必须排除：交付物也会以 git 仓库的形式分发，买家在仓库里重跑本脚本时，
+# 若把 .git 内部文件算进去，清单会从 20 条膨胀到几十条，校验必然失败。
+EXCLUDED_PARTS = {"__pycache__", ".git"}
+# 仓库元数据不属于交付内容，列出它们会让清单与交付物定义不一致。
+EXCLUDED_NAMES = {"manifest.json", ".gitignore", ".gitattributes"}
 
 
 def main():
