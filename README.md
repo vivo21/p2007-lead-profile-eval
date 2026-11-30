@@ -24,6 +24,17 @@
 
 要求 Python 3.11 或更新版本；实现只使用 Python 标准库。
 
+`suite.yaml` 的文件名是任务交付物清单指定的，但内容是 JSON 语法，`eval_cli.load_suite` 用 `json.loads` 读取，
+全程不 import `yaml`。因此运行本套件**不需要 PyYAML 或任何第三方包**，可离线运行：
+
+```powershell
+python -S -I .\eval_cli.py lint .\suite.yaml .\cases.jsonl
+```
+
+`-S` 关闭 site-packages、`-I` 隔离环境；上面这条命令在该模式下通过，即证明零第三方依赖。
+`tests/test_evalkit.py::test_only_standard_library_imports` 会用 AST 扫描全部 `.py` 文件，
+断言除本仓库自身模块外只 import 标准库，把这条约束变成可执行的回归检查。
+
 PowerShell：
 
 ```powershell

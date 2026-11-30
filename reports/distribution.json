@@ -19,7 +19,7 @@
     "clean_energy": 3,
     "professional_services": 2,
     "health_services": 2,
-    "未判定（矛盾材料）": 1
+    "null（行业归属冲突，非字典取值）": 1
   },
   "needs_counts": {
     "工位": 10,

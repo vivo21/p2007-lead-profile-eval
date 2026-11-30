@@ -126,5 +126,28 @@ class LeadProfileEvalTests(unittest.TestCase):
         self.assertEqual(needs["recall"], 0.5)
 
 
+    def test_only_standard_library_imports(self):
+        # 评审容易把 suite.yaml 当成 PyYAML 依赖。把事实钉成可执行断言：
+        # 除本仓库自身模块外，任何 import 都必须来自标准库，且 suite 能被纯 json 解析。
+        import ast
+        import json
+        allowed_local = {"eval_cli"}
+        offenders = []
+        for path in ROOT.rglob("*.py"):
+            if ".git" in path.parts:
+                continue
+            for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+                if isinstance(node, ast.Import):
+                    names = [alias.name.split(".")[0] for alias in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
+                    names = [node.module.split(".")[0]]
+                else:
+                    continue
+                offenders += [f"{path.name}:{n}" for n in names
+                              if n not in sys.stdlib_module_names and n not in allowed_local]
+        self.assertEqual(offenders, [])
+        self.assertEqual(json.loads((ROOT / "suite.yaml").read_text(encoding="utf-8")), self.suite)
+
+
 if __name__ == "__main__":
     unittest.main()

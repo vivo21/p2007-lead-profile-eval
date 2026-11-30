@@ -185,7 +185,11 @@ def field_f1(cases: list[dict], predictions: list[dict]) -> dict:
 
 def distribution_report(cases: list[dict]) -> tuple[dict, str]:
     source_counts = Counter(case.get("source_type") for case in cases)
-    industry_counts = Counter(case["expected_output"].get("industry") or "未判定（矛盾材料）" for case in cases)
+    # null 桶只是「该条行业归属冲突、按规则不选值」，不是行业字典的第 13 类；
+    # 用显式标签把它和字典取值分开，避免把 12 类字典读成 13 类。
+    industry_counts = Counter(
+        case["expected_output"].get("industry") or "null（行业归属冲突，非字典取值）" for case in cases
+    )
     needs_counts = Counter(need for case in cases for need in case["expected_output"].get("needs", []))
     conflict_counts = Counter(case.get("conflict_field") for case in cases if case.get("conflict_field"))
     data = {
@@ -202,7 +206,7 @@ def distribution_report(cases: list[dict]) -> tuple[dict, str]:
     for key, count in source_counts.items():
         lines.append(f"| {key} | {count} |")
     lines += ["| **合计** | **%d** |" % len(cases), "", "## 标注行业", "", "| 行业编码 | 条数 |", "|---|---:|"]
-    for key, count in sorted(industry_counts.items()):
+    for key, count in sorted(industry_counts.items(), key=lambda kv: (kv[0].startswith("null"), kv[0])):
         lines.append(f"| {key} | {count} |")
     lines += ["", "## 需求标签（多标签计数）", "", "| 需求 | 条数 |", "|---|---:|"]
     for key, count in sorted(needs_counts.items()):

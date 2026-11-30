@@ -28,7 +28,7 @@
 | media_content | 3 |
 | professional_services | 2 |
 | software_ai | 5 |
-| 未判定（矛盾材料） | 1 |
+| null（行业归属冲突，非字典取值） | 1 |
 
 ## 需求标签（多标签计数）
 
